@@ -188,6 +188,7 @@ src/
 ## Tested On
 
 - Pop!_OS 24.04 (COSMIC desktop)
+- Pop!_OS 22.04 LTS (GNOME 42 / COSMIC)
 
 Should work on any Wayland desktop with `xdg-desktop-portal` support (GNOME, KDE Plasma, Sway, Hyprland, etc.).
 
