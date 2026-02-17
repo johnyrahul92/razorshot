@@ -6,7 +6,7 @@ description = "A native Wayland screenshot and annotation tool"
 license = "MIT"
 
 [dependencies]
-gtk4 = { version = "0.9", features = ["v4_12"] }
+gtk4 = { version = "0.9", features = ["v4_6"] }
 gdk4 = "0.9"
 cairo-rs = { version = "0.20", features = ["png"] }
 pango = "0.20"

@@ -2,7 +2,7 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use gtk4::prelude::*;
-use gtk4::{Box as GtkBox, Button, ColorDialogButton, DrawingArea, Orientation, ColorDialog};
+use gtk4::{Box as GtkBox, Button, ColorButton, DrawingArea, Orientation};
 
 use crate::annotate::canvas::CanvasState;
 use crate::annotate::shapes::Color;
@@ -65,8 +65,8 @@ pub fn build_toolbar(
     toolbar.append(&sep);
 
     // Color picker
-    let color_dialog = ColorDialog::new();
-    let color_btn = ColorDialogButton::new(Some(color_dialog));
+    let color_btn = ColorButton::new();
+    color_btn.set_use_alpha(true);
     let initial_color = {
         let st = state.borrow();
         gdk4::RGBA::new(
@@ -80,7 +80,7 @@ pub fn build_toolbar(
 
     let state_color = state.clone();
     let da_color = drawing_area.clone();
-    color_btn.connect_rgba_notify(move |btn| {
+    color_btn.connect_color_set(move |btn| {
         let rgba = btn.rgba();
         state_color.borrow_mut().current_color = Color {
             r: rgba.red() as f64,

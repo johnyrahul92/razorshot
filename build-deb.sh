@@ -2,6 +2,9 @@
 set -e
 
 echo "=== Razorshot .deb Builder ==="
+# NOTE: Build the .deb on the target OS version. The $auto dependency
+# detection uses the build host's library versions, so a package built on
+# 24.04 may not install on 22.04 (and vice versa).
 
 # Check for Rust toolchain
 if ! command -v cargo &> /dev/null; then
